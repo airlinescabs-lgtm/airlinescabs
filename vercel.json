@@ -1,0 +1,418 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about.html",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/fleet.html",
+      "destination": "/our-fleet/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate.html",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/booking.html",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/booking",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/routes.html",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/#home-faq-heading",
+      "permanent": true
+    },
+    {
+      "source": "/airport-pickup-drop",
+      "destination": "/services/airport-pickup-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-pickup-drop/",
+      "destination": "/services/airport-pickup-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/local-cab-services",
+      "destination": "/services/local-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/local-cab-services/",
+      "destination": "/services/local-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/outstation-cab-services",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/outstation-cab-services/",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/outstation-cab-service-bangalore",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/outstation-cab-service-bangalore/",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-cab-services",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-cab-services/",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-cab-services-bangalore",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-cab-services-bangalore/",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-yelahanka",
+      "destination": "/services/cab-service-in-yelahanka/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-yelahanka/",
+      "destination": "/services/cab-service-in-yelahanka/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-vidyaranyapura",
+      "destination": "/services/cab-service-in-vidyaranyapura/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-vidyaranyapura/",
+      "destination": "/services/cab-service-in-vidyaranyapura/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-sahakar-nagar",
+      "destination": "/services/cab-service-in-sahakar-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-sahakar-nagar/",
+      "destination": "/services/cab-service-in-sahakar-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-hebbal",
+      "destination": "/services/cab-service-in-hebbal/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-hebbal/",
+      "destination": "/services/cab-service-in-hebbal/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-hegde-nagar",
+      "destination": "/services/cab-service-in-hegde-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-hegde-nagar/",
+      "destination": "/services/cab-service-in-hegde-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-nagawara",
+      "destination": "/services/cab-service-in-nagawara/",
+      "permanent": true
+    },
+    {
+      "source": "/cab-service-in-nagawara/",
+      "destination": "/services/cab-service-in-nagawara/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-hebbal",
+      "destination": "/services/airport-taxi-hebbal/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-hebbal/",
+      "destination": "/services/airport-taxi-hebbal/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-vidyaranyapura",
+      "destination": "/services/airport-taxi-vidyaranyapura/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-vidyaranyapura/",
+      "destination": "/services/airport-taxi-vidyaranyapura/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-sahakar-nagar",
+      "destination": "/services/airport-taxi-sahakar-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-taxi-sahakar-nagar/",
+      "destination": "/services/airport-taxi-sahakar-nagar/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-crysta-rental",
+      "destination": "/fleet/innova-crysta/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-crysta-rental/",
+      "destination": "/fleet/innova-crysta/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-crysta-rental-bangalore",
+      "destination": "/fleet/innova-crysta/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-crysta-rental-bangalore/",
+      "destination": "/fleet/innova-crysta/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-hybrid-rental",
+      "destination": "/fleet/innova-hybrid/",
+      "permanent": true
+    },
+    {
+      "source": "/innova-hybrid-rental/",
+      "destination": "/fleet/innova-hybrid/",
+      "permanent": true
+    },
+    {
+      "source": "/ertiga-rental",
+      "destination": "/fleet/ertiga/",
+      "permanent": true
+    },
+    {
+      "source": "/ertiga-rental/",
+      "destination": "/fleet/ertiga/",
+      "permanent": true
+    },
+    {
+      "source": "/etios-rental",
+      "destination": "/fleet/etios/",
+      "permanent": true
+    },
+    {
+      "source": "/etios-rental/",
+      "destination": "/fleet/etios/",
+      "permanent": true
+    },
+    {
+      "source": "/swift-dzire-rental",
+      "destination": "/fleet/swift-dzire/",
+      "permanent": true
+    },
+    {
+      "source": "/swift-dzire-rental/",
+      "destination": "/fleet/swift-dzire/",
+      "permanent": true
+    },
+    {
+      "source": "/tempo-traveller-rental",
+      "destination": "/fleet/tempo-traveller/",
+      "permanent": true
+    },
+    {
+      "source": "/tempo-traveller-rental/",
+      "destination": "/fleet/tempo-traveller/",
+      "permanent": true
+    },
+    {
+      "source": "/tempo-traveller-rental-bangalore",
+      "destination": "/fleet/tempo-traveller/",
+      "permanent": true
+    },
+    {
+      "source": "/tempo-traveller-rental-bangalore/",
+      "destination": "/fleet/tempo-traveller/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/about/:path*",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/airport-transfers.html",
+      "destination": "/services/airport-pickup-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/airport-pickup.html",
+      "destination": "/services/airport-pickup-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/airport-drop.html",
+      "destination": "/services/airport-pickup-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/local-transfers.html",
+      "destination": "/services/local-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/outstation.html",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/one-way.html",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/round-trip.html",
+      "destination": "/services/outstation-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/services/corporate-travel.html",
+      "destination": "/services/corporate-cab-services/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/innova-crysta.html",
+      "destination": "/fleet/innova-crysta/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/innova-hybrid.html",
+      "destination": "/fleet/innova-hybrid/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/ertiga.html",
+      "destination": "/fleet/ertiga/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/etios.html",
+      "destination": "/fleet/etios/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/swift-dzire.html",
+      "destination": "/fleet/swift-dzire/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/fleet/tempo-traveller.html",
+      "destination": "/fleet/tempo-traveller/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/legal/privacy-policy.html",
+      "destination": "/legal/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/legal/terms.html",
+      "destination": "/legal/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/legal/cancellation-policy.html",
+      "destination": "/legal/cancellation-policy/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2302 @@
+/* ==========================================================================
+   AIRLINES CABS — Components Stylesheet (components.css)
+   Navigation, dropdowns, buttons, cards, forms, accordions, callouts, modal
+   ========================================================================== */
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.ac-topbar {
+  background-color: var(--ac-navy);
+  color: #d6dfe9;
+  font-size: 0.82rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ac-topbar-row {
+  min-width: 0;
+}
+
+.ac-topbar-marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ac-topbar-track {
+  display: flex;
+  width: max-content;
+  animation: ac-topbar-loop 32s linear infinite;
+}
+
+.ac-topbar-contact-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 3rem;
+  white-space: nowrap;
+}
+
+.ac-topbar-marquee:hover .ac-topbar-track,
+.ac-topbar-marquee:focus-within .ac-topbar-track {
+  animation-play-state: paused;
+}
+
+@keyframes ac-topbar-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ac-topbar a {
+  color: #e8eef5;
+}
+
+.ac-topbar a:hover {
+  color: #e6bd6e;
+}
+
+.ac-topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ac-topbar-item i {
+  color: #e6bd6e;
+  font-size: 0.85rem;
+}
+
+.ac-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--ac-white);
+  border-bottom: 1px solid var(--ac-border);
+  transition: box-shadow var(--ac-transition);
+}
+
+.ac-header.is-scrolled {
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-navbar {
+  min-height: var(--ac-header-height);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.ac-brand-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.ac-brand-link svg,
+.ac-brand-link img {
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: none;
+  display: block;
+}
+
+/* Primary Nav Links */
+.ac-nav-list {
+  gap: 0.1rem;
+}
+
+.navbar .ac-nav-list .nav-link {
+  font-family: var(--ac-font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--ac-text-strong);
+  padding: 0.52rem 0.58rem;
+  border-radius: var(--ac-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  position: relative;
+}
+
+.navbar .ac-nav-list .nav-link:hover,
+.navbar .ac-nav-list .nav-link:focus-visible {
+  color: var(--ac-blue);
+  background-color: var(--ac-surface);
+}
+
+.navbar .ac-nav-list .nav-link.active,
+.navbar .ac-nav-list .nav-item.is-parent-active > .nav-link,
+.navbar .ac-nav-list .nav-item.is-parent-active > .ac-dropdown-split > .nav-link {
+  color: var(--ac-blue);
+  background-color: var(--ac-blue-soft);
+}
+
+.ac-nav-list .nav-link.active::after,
+.ac-nav-list .nav-item.is-parent-active > .ac-dropdown-split > .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.68rem;
+  right: 0.68rem;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--ac-blue);
+  border-radius: 1px;
+}
+
+/* Dropdown Split (parent link navigates + chevron button toggles menu cleanly) */
+.ac-dropdown-split {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ac-radius-sm);
+}
+
+.ac-dropdown-split .nav-link {
+  padding-right: 0.25rem;
+}
+
+.ac-dropdown-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: var(--ac-text-muted);
+  padding: 0.55rem 0.38rem 0.55rem 0.15rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  border-radius: 0 var(--ac-radius-sm) var(--ac-radius-sm) 0;
+  transition: color var(--ac-transition), transform var(--ac-transition);
+}
+
+.ac-dropdown-toggle-btn:hover {
+  color: var(--ac-blue);
+}
+
+.ac-dropdown-toggle-btn[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.ac-dropdown-toggle-btn i {
+  display: inline-block;
+  transition: transform var(--ac-transition);
+}
+
+.ac-nav-item-dropdown {
+  position: relative;
+}
+
+/* Dropdown Menus */
+.ac-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-top: 2px solid var(--ac-blue);
+  border-radius: 0 0 var(--ac-radius-md) var(--ac-radius-md);
+  box-shadow: var(--ac-shadow-md);
+  padding: 0.5rem;
+  margin-top: 0;
+  z-index: 1050;
+  display: none;
+  list-style: none;
+  animation: ac-dropdown-in 0.18s ease forwards;
+}
+
+@keyframes ac-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ac-nav-item-dropdown.is-open > .ac-dropdown-menu {
+  display: block;
+}
+
+.ac-dropdown-menu-wide {
+  min-width: 460px;
+  padding: 0.85rem;
+}
+
+.ac-dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+}
+
+.ac-dropdown-col-title {
+  font-family: var(--ac-font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ac-text-muted);
+  padding: 0.25rem 0.65rem 0.45rem;
+  border-bottom: 1px solid var(--ac-border);
+  margin-bottom: 0.35rem;
+}
+
+.ac-dropdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ac-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.7rem;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--ac-text);
+  border-radius: var(--ac-radius-sm);
+  white-space: nowrap;
+}
+
+.ac-dropdown-item:hover,
+.ac-dropdown-item:focus-visible {
+  background-color: var(--ac-surface);
+  color: var(--ac-navy);
+}
+
+.ac-dropdown-item.active {
+  background-color: var(--ac-blue-soft);
+  color: var(--ac-blue);
+  font-weight: 600;
+}
+
+.ac-dropdown-footer-link {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.48rem 0.7rem 0.25rem;
+  border-top: 1px solid var(--ac-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ac-blue);
+}
+
+.ac-dropdown-footer-link:hover {
+  color: var(--ac-navy);
+}
+
+/* Header Action Buttons */
+.ac-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+}
+
+.ac-navbar-toggler {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--ac-border-strong);
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-white);
+  color: var(--ac-navy);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.ac-navbar-toggler:hover {
+  background-color: var(--ac-surface);
+}
+
+/* ==========================================================================
+   Breadcrumbs
+   ========================================================================== */
+.ac-breadcrumb-bar {
+  background-color: var(--ac-surface);
+  border-bottom: 1px solid var(--ac-border);
+  padding: 0.72rem 0;
+}
+
+.ac-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.ac-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ac-text-muted);
+}
+
+.ac-breadcrumb li + li::before {
+  content: '/';
+  color: var(--ac-border-strong);
+}
+
+.ac-breadcrumb a {
+  color: var(--ac-text-muted);
+  font-weight: 500;
+}
+
+.ac-breadcrumb a:hover {
+  color: var(--ac-navy);
+  text-decoration: underline;
+}
+
+.ac-breadcrumb li[aria-current="page"] {
+  color: var(--ac-text-strong);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-ac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--ac-font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.68rem 1.3rem;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--ac-transition), color var(--ac-transition), border-color var(--ac-transition);
+}
+
+.btn-ac-sm {
+  font-size: 0.81rem;
+  padding: 0.48rem 0.88rem;
+}
+
+.btn-ac-lg {
+  font-size: 0.96rem;
+  padding: 0.82rem 1.6rem;
+}
+
+.btn-ac-primary {
+  background-color: var(--ac-blue);
+  color: var(--ac-white);
+  border-color: var(--ac-blue);
+}
+
+.btn-ac-primary:hover {
+  background-color: var(--ac-blue-hover);
+  border-color: var(--ac-blue-hover);
+  color: var(--ac-white);
+}
+
+.btn-ac-accent {
+  background-color: var(--ac-blue);
+  color: var(--ac-white);
+  border-color: var(--ac-blue);
+}
+
+.btn-ac-accent:hover {
+  background-color: var(--ac-blue-hover);
+  border-color: var(--ac-blue-hover);
+  color: var(--ac-white);
+}
+
+.btn-ac-dark {
+  background-color: var(--ac-navy);
+  color: var(--ac-white);
+  border-color: var(--ac-navy);
+}
+
+.btn-ac-dark:hover {
+  background-color: var(--ac-navy-hover);
+  border-color: var(--ac-navy-hover);
+  color: var(--ac-white);
+}
+
+.btn-ac-outline {
+  background-color: transparent;
+  color: var(--ac-navy);
+  border-color: var(--ac-border-strong);
+}
+
+.btn-ac-outline:hover {
+  background-color: var(--ac-navy);
+  border-color: var(--ac-navy);
+  color: var(--ac-white);
+}
+
+.btn-ac-outline-light {
+  background-color: transparent;
+  color: var(--ac-white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-ac-outline-light:hover {
+  background-color: var(--ac-white);
+  border-color: var(--ac-white);
+  color: var(--ac-navy);
+}
+
+.btn-ac-whatsapp {
+  background-color: var(--ac-whatsapp);
+  color: var(--ac-white);
+  border-color: var(--ac-whatsapp);
+}
+
+.btn-ac-whatsapp:hover {
+  background-color: var(--ac-whatsapp-hover);
+  border-color: var(--ac-whatsapp-hover);
+  color: var(--ac-white);
+}
+
+.btn-ac-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ac-font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ac-blue);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.btn-ac-link:hover {
+  color: var(--ac-navy);
+}
+
+.btn-ac-link i {
+  transition: transform var(--ac-transition);
+}
+
+.btn-ac-link:hover i {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Cards (Services, Fleet, Info, Routes) — Strict Consistency
+   ========================================================================== */
+.ac-card {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.ac-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ac-border-strong);
+  box-shadow: var(--ac-shadow-md);
+}
+
+.ac-card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--ac-surface-alt);
+}
+
+.ac-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.38s ease;
+}
+
+.ac-card-media.ac-media-contain {
+  background-color: #0f172a;
+}
+
+.ac-card-media.ac-media-contain img {
+  object-fit: contain;
+}
+
+.ac-card-media-placeholder {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 1.25rem;
+}
+
+.ac-card-media-placeholder i {
+  font-size: 2rem;
+  color: #60a5fa;
+}
+
+.ac-card-media-placeholder strong {
+  font-family: var(--ac-font-heading);
+  font-size: 0.94rem;
+  color: var(--ac-white);
+}
+
+.ac-card-media-placeholder span {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.ac-card:hover .ac-card-media img {
+  transform: scale(1.04);
+}
+
+.ac-card-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.ac-card-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ac-blue);
+  margin-bottom: 0.35rem;
+}
+
+.ac-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ac-text-strong);
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+}
+
+.ac-card-text {
+  font-size: 0.93rem;
+  color: var(--ac-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.15rem;
+  flex: 1 1 auto;
+}
+
+.ac-card-footer {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--ac-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* Status Tags / Badges */
+.ac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid var(--ac-border);
+  background-color: var(--ac-surface);
+  color: var(--ac-text-strong);
+}
+
+.ac-badge-verified {
+  background-color: var(--ac-whatsapp-soft);
+  border-color: #b7dfc9;
+  color: #145433;
+}
+
+.ac-badge-note {
+  background-color: var(--ac-gold-soft);
+  border-color: #e6d1a5;
+  color: #714c10;
+}
+
+.ac-card-media .ac-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+/* Flat Feature Box */
+.ac-feature-box {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 1.5rem;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ac-feature-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--ac-border-strong);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-blue-soft);
+  border: 0;
+  color: var(--ac-blue);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+/* Numbered Step Row */
+.ac-step-card {
+  padding: 1.5rem;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  background-color: var(--ac-white);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ac-step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ac-border-strong);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-step-num {
+  font-family: var(--ac-font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ac-blue);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Vehicle Spec Row (Seating & Luggage) */
+.ac-spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ac-text);
+  margin-bottom: 0.85rem;
+}
+
+.ac-spec-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ac-spec-row i {
+  color: var(--ac-blue);
+}
+
+/* Testimonial Card & Responsive Slider */
+.ac-testimonial-card {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 1.5rem;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ac-testimonial-card:hover {
+  border-color: var(--ac-border-strong);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-testimonial-stars {
+  color: var(--ac-amber);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  gap: 0.2rem;
+}
+
+.ac-testimonial-quote {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ac-text);
+  margin-bottom: 1.25rem;
+  flex: 1 1 auto;
+}
+
+.ac-testimonial-author {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ac-border);
+}
+
+.ac-testimonial-author strong {
+  display: block;
+  font-family: var(--ac-font-heading);
+  font-size: 0.94rem;
+  color: var(--ac-text-strong);
+}
+
+.ac-testimonial-author span {
+  font-size: 0.8rem;
+  color: var(--ac-text-muted);
+}
+
+.ac-slider {
+  position: relative;
+}
+
+.ac-slider-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.ac-slider-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ac-slider-slide {
+  flex: 0 0 100%;
+  padding: 0.25rem 0.5rem;
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .ac-slider-slide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ac-slider-slide {
+    flex: 0 0 33.3333%;
+  }
+}
+
+.ac-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.ac-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ac-slider-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ac-border-strong);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.ac-slider-dot.is-active {
+  width: 26px;
+  background-color: var(--ac-blue);
+}
+
+.ac-slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ac-slider-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--ac-border-strong);
+  background-color: var(--ac-white);
+  color: var(--ac-text-strong);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ac-slider-btn:hover {
+  background-color: var(--ac-blue);
+  border-color: var(--ac-blue);
+  color: var(--ac-white);
+}
+
+/* Service / Fleet Mode Switcher Tabs */
+.ac-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background-color: var(--ac-surface-alt);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+}
+
+.ac-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 1rem;
+  border: 0;
+  border-radius: var(--ac-radius-sm);
+  background: transparent;
+  color: var(--ac-text-muted);
+  font-family: var(--ac-font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ac-mode-tab:hover {
+  color: var(--ac-text-strong);
+}
+
+.ac-mode-tab.is-active {
+  background-color: var(--ac-white);
+  color: var(--ac-blue);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-mode-summary {
+  margin-top: 0.85rem;
+  padding: 0.8rem 1.05rem;
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-blue-soft);
+  color: var(--ac-text-strong);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 3-Step Booking Progress Indicator */
+.ac-booking-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.ac-booking-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid var(--ac-border);
+  background-color: var(--ac-surface);
+  color: var(--ac-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: border-color var(--ac-transition), background-color var(--ac-transition), color var(--ac-transition);
+}
+
+.ac-booking-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background-color: var(--ac-border);
+  color: var(--ac-text-strong);
+  flex-shrink: 0;
+}
+
+.ac-booking-step-pill.is-active {
+  border-color: var(--ac-blue);
+  background-color: var(--ac-blue-soft);
+  color: var(--ac-blue);
+}
+
+.ac-booking-step-pill.is-active .ac-booking-step-num {
+  background-color: var(--ac-blue);
+  color: var(--ac-white);
+}
+
+.ac-booking-step-pill.is-complete {
+  border-color: #b7dfc9;
+  background-color: var(--ac-whatsapp-soft);
+  color: var(--ac-whatsapp);
+}
+
+.ac-booking-step-pill.is-complete .ac-booking-step-num {
+  background-color: var(--ac-whatsapp);
+  color: var(--ac-white);
+}
+
+.ac-step-pane[hidden] {
+  display: none !important;
+}
+
+.ac-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-surface);
+}
+
+.ac-summary-item-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ac-text-muted);
+}
+
+.ac-summary-item-val {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ac-text-strong);
+  word-break: break-word;
+}
+
+/* Clean Check List */
+.ac-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ac-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.42rem 0;
+  font-size: 0.96rem;
+  color: var(--ac-text);
+}
+
+.ac-check-list i {
+  color: var(--ac-blue);
+  font-size: 1rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Quick Booking Box (Hero) & Full Booking / Contact Forms
+   ========================================================================== */
+.ac-form-panel {
+  background-color: var(--ac-white);
+  color: var(--ac-text);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--ac-shadow-md);
+}
+
+.ac-form-panel-flat {
+  box-shadow: none;
+  padding: 2rem;
+}
+
+.ac-form-panel h2,
+.ac-form-panel h3 {
+  color: var(--ac-text-strong);
+}
+
+.ac-form-panel .form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ac-text-strong);
+  margin-bottom: 0.35rem;
+}
+
+.ac-required-star {
+  color: var(--ac-error);
+  margin-left: 2px;
+}
+
+.ac-form-panel .form-control,
+.ac-form-panel .form-select {
+  font-family: var(--ac-font-body);
+  font-size: 0.94rem;
+  color: var(--ac-text-strong);
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border-strong);
+  border-radius: var(--ac-radius-sm);
+  padding: 0.6rem 0.82rem;
+  transition: border-color var(--ac-transition), box-shadow var(--ac-transition);
+}
+
+.ac-form-panel .form-control:focus,
+.ac-form-panel .form-select:focus {
+  border-color: var(--ac-navy);
+  box-shadow: 0 0 0 3px rgba(15, 34, 56, 0.1);
+}
+
+.ac-form-panel .form-control.is-invalid,
+.ac-form-panel .form-select.is-invalid {
+  border-color: var(--ac-error);
+  background-image: none;
+}
+
+.ac-form-panel .form-control.is-invalid:focus,
+.ac-form-panel .form-select.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+}
+
+.ac-field-error {
+  font-size: 0.8rem;
+  color: var(--ac-error);
+  margin-top: 0.3rem;
+  display: none;
+}
+
+.is-invalid + .ac-field-error,
+.input-group.has-invalid + .ac-field-error {
+  display: block;
+}
+
+.ac-phone-prefix {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border-strong);
+  border-right: 0;
+  color: var(--ac-text-strong);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input-group.has-invalid .ac-phone-prefix,
+.input-group.has-invalid .ac-locate-btn,
+.input-group.has-invalid .form-control {
+  border-color: var(--ac-error);
+}
+
+.ac-form-note {
+  font-size: 0.81rem;
+  color: var(--ac-text-muted);
+  line-height: 1.5;
+}
+
+/* Form Feedback / WhatsApp Enquiry Preview */
+.ac-alert {
+  border-radius: var(--ac-radius-sm);
+  padding: 1rem 1.15rem;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  border: 1px solid var(--ac-border);
+}
+
+.ac-alert-info {
+  background-color: var(--ac-info-bg);
+  border-color: var(--ac-info-border);
+  color: var(--ac-text-strong);
+}
+
+.ac-alert-notice {
+  background-color: var(--ac-gold-soft);
+  border-color: #e4cca0;
+  color: #5c3d0a;
+}
+
+.ac-alert-error {
+  background-color: var(--ac-error-soft);
+  border-color: #f3c1bc;
+  color: #7f1d1d;
+}
+
+.ac-alert-success {
+  background-color: var(--ac-whatsapp-soft);
+  border-color: #b7dfc9;
+  color: #144d30;
+}
+
+.ac-enquiry-preview {
+  background-color: var(--ac-white);
+  border: 1px solid #b7dfc9;
+  border-radius: var(--ac-radius-sm);
+  padding: 0.95rem 1.1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ac-text-strong);
+  margin: 0.85rem 0;
+}
+
+/* Sidebar Sticky Info Card */
+.ac-sidebar-box {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ac-sidebar-box h3,
+.ac-sidebar-box h4 {
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ac-sidebar-nav li + li {
+  border-top: 1px solid var(--ac-border);
+}
+
+.ac-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ac-text);
+}
+
+.ac-sidebar-nav a:hover {
+  color: var(--ac-blue);
+}
+
+.ac-sidebar-nav a.active {
+  color: var(--ac-navy);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Structured Information & Comparison Tables
+   ========================================================================== */
+.table-responsive {
+  width: 100%;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  background-color: var(--ac-white);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ac-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+.table-responsive > .ac-info-table {
+  border: 0;
+  border-radius: 0;
+}
+
+.ac-info-table th,
+.ac-info-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--ac-border);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.ac-info-table thead th {
+  background-color: var(--ac-surface-alt);
+  color: var(--ac-text-strong);
+  font-family: var(--ac-font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom: 2px solid var(--ac-border-strong);
+}
+
+.ac-info-table tbody th {
+  background-color: var(--ac-surface);
+  color: var(--ac-text-strong);
+  font-family: var(--ac-font-heading);
+  font-weight: 600;
+}
+
+.ac-info-table:not(:has(thead)) tbody th {
+  width: 34%;
+}
+
+.ac-info-table tbody tr:last-child th,
+.ac-info-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   FAQ Accordion (Bootstrap 5 Customized)
+   ========================================================================== */
+.ac-accordion .accordion-item {
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md) !important;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  background-color: var(--ac-white);
+}
+
+.ac-accordion .accordion-button {
+  font-family: var(--ac-font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ac-text-strong);
+  background-color: var(--ac-white);
+  padding: 1.05rem 1.25rem;
+  box-shadow: none;
+}
+
+.ac-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--ac-surface);
+  color: var(--ac-navy);
+  box-shadow: inset 0 -1px 0 var(--ac-border);
+}
+
+.ac-accordion .accordion-button:focus {
+  box-shadow: none;
+  border-color: var(--ac-blue);
+}
+
+.ac-accordion .accordion-body {
+  padding: 1.1rem 1.25rem;
+  font-size: 0.94rem;
+  color: var(--ac-text);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   CTA Strip Band
+   ========================================================================== */
+.ac-cta-band {
+  background-color: var(--ac-navy);
+  color: var(--ac-white);
+  padding: 3.5rem 0;
+}
+
+.ac-cta-band h2 {
+  color: var(--ac-white);
+  margin-bottom: 0.55rem;
+}
+
+.ac-cta-band p {
+  color: #d3dde8;
+  max-width: 58ch;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Fleet Filter Tabs (fleet.html)
+   ========================================================================== */
+.ac-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.ac-filter-btn {
+  font-family: var(--ac-font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid var(--ac-border-strong);
+  background-color: var(--ac-white);
+  color: var(--ac-text);
+  cursor: pointer;
+  transition: background-color var(--ac-transition), color var(--ac-transition), border-color var(--ac-transition);
+}
+
+.ac-filter-btn:hover {
+  border-color: var(--ac-blue);
+  color: var(--ac-blue);
+}
+
+.ac-filter-btn.active,
+.ac-filter-btn.is-active {
+  background-color: var(--ac-blue);
+  border-color: var(--ac-blue);
+  color: var(--ac-white);
+}
+
+/* ==========================================================================
+   Legal Prose Layout
+   ========================================================================== */
+.ac-legal-content h2 {
+  font-size: 1.32rem;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-legal-content h2:first-child {
+  margin-top: 0;
+}
+
+.ac-legal-content ul,
+.ac-legal-content ol {
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.ac-legal-content li {
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+   Floating WhatsApp Button
+   ========================================================================== */
+.ac-whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.05rem;
+  background-color: var(--ac-whatsapp);
+  color: var(--ac-white);
+  border-radius: 999px;
+  border: 2px solid var(--ac-white);
+  box-shadow: var(--ac-shadow-md);
+  font-family: var(--ac-font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ac-transition), transform var(--ac-transition);
+}
+
+.ac-whatsapp-float:hover {
+  background-color: var(--ac-whatsapp-hover);
+  color: var(--ac-white);
+  transform: translateY(-2px);
+}
+
+.ac-whatsapp-float i {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.ac-mobile-contact-bar {
+  display: none;
+}
+
+.ac-cookie-consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  background-color: var(--ac-white);
+  color: var(--ac-text);
+  box-shadow: var(--ac-shadow-md);
+}
+
+.ac-cookie-consent-copy h2 {
+  margin: 0 0 0.25rem;
+  color: var(--ac-text-strong);
+  font-size: 1rem;
+}
+
+.ac-cookie-consent-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.ac-cookie-consent-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Framed Media Image Block
+   ========================================================================== */
+.ac-media-frame {
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--ac-border);
+  background-color: var(--ac-surface-alt);
+}
+
+.ac-media-frame img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Shared Modal Dialog (Vanilla JS, accessible)
+   ========================================================================== */
+.ac-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 22, 37, 0.62);
+  z-index: 1080;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ac-modal-backdrop.is-open {
+  display: flex;
+}
+
+.ac-modal-dialog {
+  background-color: var(--ac-white);
+  border-radius: var(--ac-radius-md);
+  border: 1px solid var(--ac-border);
+  box-shadow: var(--ac-shadow-md);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+}
+
+.ac-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.05rem 1.35rem;
+  background-color: var(--ac-surface);
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-modal-header h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.ac-modal-close {
+  background: transparent;
+  border: 0;
+  color: var(--ac-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.ac-modal-close:hover {
+  color: var(--ac-navy);
+}
+
+.ac-modal-body {
+  padding: 1.35rem;
+  font-size: 0.93rem;
+}
+
+.ac-modal-footer {
+  padding: 0.9rem 1.35rem;
+  background-color: var(--ac-surface);
+  border-top: 1px solid var(--ac-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Live Location Selector & Place Suggestions
+   ========================================================================== */
+.ac-location-field {
+  position: relative;
+}
+
+.ac-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border-strong);
+  border-left: 0;
+  color: var(--ac-navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 0.78rem;
+  border-radius: 0 var(--ac-radius-sm) var(--ac-radius-sm) 0;
+  white-space: nowrap;
+  transition: background-color var(--ac-transition), color var(--ac-transition), border-color var(--ac-transition);
+}
+
+.ac-locate-btn:hover,
+.ac-locate-btn:focus-visible {
+  background-color: var(--ac-navy);
+  border-color: var(--ac-navy);
+  color: var(--ac-white);
+}
+
+.ac-locate-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.ac-locate-btn.is-pinned {
+  background-color: var(--ac-whatsapp-soft);
+  color: var(--ac-whatsapp);
+  border-color: var(--ac-border-strong);
+}
+
+.ac-locate-btn.is-pinned:hover,
+.ac-locate-btn.is-pinned:focus-visible {
+  background-color: var(--ac-whatsapp);
+  border-color: var(--ac-whatsapp);
+  color: var(--ac-white);
+}
+
+@keyframes ac-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ac-spin {
+  display: inline-block;
+  animation: ac-spin 0.9s linear infinite;
+}
+
+.ac-location-status {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ac-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ac-location-status:empty {
+  display: none;
+}
+
+.ac-location-status.is-pinned {
+  color: var(--ac-whatsapp);
+  font-weight: 500;
+}
+
+.ac-location-status.is-error {
+  color: var(--ac-error);
+}
+
+.ac-location-status a {
+  color: var(--ac-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ac-location-clear {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ac-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ac-location-clear:hover {
+  color: var(--ac-error);
+}
+
+.ac-location-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  margin-top: 0.25rem;
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border-strong);
+  border-radius: var(--ac-radius-sm);
+  box-shadow: var(--ac-shadow-md);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.ac-location-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ac-border);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.84rem;
+  color: var(--ac-text);
+  cursor: pointer;
+  transition: background-color var(--ac-transition);
+}
+
+.ac-location-option:last-child {
+  border-bottom: 0;
+}
+
+.ac-location-option:hover,
+.ac-location-option.is-active {
+  background-color: var(--ac-surface);
+  color: var(--ac-navy);
+}
+
+.ac-location-option i {
+  color: var(--ac-gold-text);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.ac-location-option-title {
+  display: block;
+  font-weight: 600;
+  color: var(--ac-text-strong);
+}
+
+.ac-location-option-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ac-text-muted);
+}
+
+.ac-location-field .form-control {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Vehicle Image Gallery & Live Booking Inspector
+   ========================================================================== */
+.ac-gallery {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+}
+
+.ac-gallery-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ac-gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ac-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(15, 23, 42, 0.76);
+  color: var(--ac-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color var(--ac-transition), border-color var(--ac-transition);
+}
+
+.ac-gallery-nav:hover,
+.ac-gallery-nav:focus-visible {
+  background-color: var(--ac-blue);
+  border-color: var(--ac-blue);
+  color: var(--ac-white);
+}
+
+.ac-gallery-nav.is-prev {
+  left: 0.75rem;
+}
+
+.ac-gallery-nav.is-next {
+  right: 0.75rem;
+}
+
+.ac-gallery-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.78rem 1rem;
+  background-color: var(--ac-surface);
+  border-top: 1px solid var(--ac-border);
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-gallery-view-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ac-font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ac-blue);
+  background-color: var(--ac-blue-soft);
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--ac-radius-sm);
+}
+
+.ac-gallery-caption {
+  font-size: 0.85rem;
+  color: var(--ac-text);
+  flex: 1 1 200px;
+}
+
+.ac-gallery-counter {
+  font-family: var(--ac-font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ac-text-muted);
+  white-space: nowrap;
+}
+
+.ac-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--ac-white);
+}
+
+.ac-gallery-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 2px solid var(--ac-border);
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--ac-transition), background-color var(--ac-transition);
+}
+
+.ac-gallery-thumb:hover {
+  border-color: var(--ac-border-strong);
+}
+
+.ac-gallery-thumb.is-active {
+  border-color: var(--ac-blue);
+  background-color: var(--ac-blue-soft);
+}
+
+.ac-gallery-thumb-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-gallery-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ac-gallery-thumb-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ac-text-strong);
+  line-height: 1.25;
+  padding: 0 0.15rem 0.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-gallery-empty {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+
+.ac-gallery-empty i {
+  font-size: 2.2rem;
+  color: var(--ac-blue);
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+/* Live Vehicle Preview Card inside /contact-us/ Booking Form & Sidebar */
+.ac-booking-preview {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  padding: 1.1rem;
+}
+
+.ac-booking-preview--compact .ac-gallery-thumbs {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  padding: 0.55rem;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+.ac-booking-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ac-booking-preview-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.32rem;
+  font-size: 0.83rem;
+  color: var(--ac-text);
+}
+
+.ac-booking-preview-specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.ac-booking-preview-specs i {
+  color: var(--ac-blue);
+  margin-top: 0.16rem;
+  flex-shrink: 0;
+}
+
+/* Compact Preview Pill on Homepage Quick Enquiry */
+.ac-quick-vehicle-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-surface);
+}
+
+.ac-quick-vehicle-thumb {
+  width: 68px;
+  height: 44px;
+  border-radius: 4px;
+  background-color: #0f172a;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-quick-vehicle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ac-quick-vehicle-info {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.ac-quick-vehicle-info strong {
+  display: block;
+  color: var(--ac-text-strong);
+}
+
+.ac-quick-vehicle-info span {
+  display: block;
+  color: var(--ac-text-muted);
+}
+
+/* ==========================================================================
+   Direct Dispatch Call Card, Step 1 Selected Banner & Confirmation Card
+   ========================================================================== */
+.ac-call-card {
+  background-color: var(--ac-white);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+}
+
+.ac-call-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  background-color: var(--ac-navy);
+  color: var(--ac-white);
+}
+
+.ac-call-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ac-font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ac-call-card-badge i {
+  color: #93c5fd;
+}
+
+.ac-call-card-city {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ac-call-card-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-call-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-call-card-row:last-child {
+  border-bottom: 0;
+}
+
+.ac-call-card-person {
+  min-width: 0;
+  flex: 1 1 170px;
+}
+
+.ac-call-card-name {
+  display: block;
+  font-family: var(--ac-font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ac-text-strong);
+}
+
+.ac-call-card-role {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ac-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.ac-call-card-number {
+  display: inline-block;
+  font-family: var(--ac-font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ac-blue);
+  text-decoration: none;
+}
+
+.ac-call-card-number:hover {
+  text-decoration: underline;
+}
+
+.ac-call-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.ac-call-card--compact .ac-call-card-row {
+  padding: 0.75rem 0.85rem;
+}
+
+.ac-call-card-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.65rem 0.95rem;
+  background-color: var(--ac-surface);
+  border-top: 1px solid var(--ac-border);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ac-text);
+}
+
+.ac-call-card-address i {
+  color: var(--ac-blue);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.ac-call-card-footer-cta {
+  padding: 0.75rem 0.95rem;
+  background-color: var(--ac-surface);
+  border-top: 1px solid var(--ac-border);
+}
+
+/* Selected Vehicle Compact Card (Step 1 Banner & Step 3 Summary) */
+.ac-selected-vehicle-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--ac-radius-md);
+  background-color: var(--ac-blue-soft);
+}
+
+.ac-selected-vehicle-thumb {
+  width: 96px;
+  height: 62px;
+  border-radius: var(--ac-radius-sm);
+  background-color: #0f172a;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-selected-vehicle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ac-selected-vehicle-thumb i {
+  font-size: 1.65rem;
+  color: #93c5fd;
+}
+
+.ac-selected-vehicle-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.ac-selected-vehicle-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--ac-font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ac-blue);
+  margin-bottom: 0.15rem;
+}
+
+.ac-selected-vehicle-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--ac-text-strong);
+}
+
+.ac-selected-vehicle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ac-selected-vehicle-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* Step 3 Booking Confirmation & Dispatch Recap Card */
+.ac-confirmation-card {
+  background-color: var(--ac-white);
+  border: 1px solid #86efac;
+  border-radius: var(--ac-radius-md);
+  overflow: hidden;
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-confirmation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--ac-whatsapp-soft);
+  border-bottom: 1px solid #b7dfc9;
+}
+
+.ac-confirmation-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ac-confirmation-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background-color: var(--ac-whatsapp);
+  color: var(--ac-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.ac-confirmation-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #144d30;
+}
+
+.ac-confirmation-sub {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: #166534;
+}
+
+.ac-confirmation-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--ac-radius-sm);
+  background-color: var(--ac-white);
+  border: 1px solid #86efac;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #144d30;
+}
+
+.ac-confirmation-body {
+  padding: 1.25rem;
+}
+
+.ac-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+
+.ac-confirmation-call-wrap {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ac-border);
+}
+
+.ac-confirmation-call-heading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ac-text-strong);
+  margin-bottom: 0.65rem;
+}
