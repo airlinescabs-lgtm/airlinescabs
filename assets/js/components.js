@@ -335,8 +335,8 @@
 
         '<div class="ac-footer-bottom">' +
           '<div class="container">' +
-            '<div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2">' +
-              '<p class="mb-0">&copy; ' + year + ' ' + escapeHtml(cfg.companyName) + '. All rights reserved.</p>' +
+            '<div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-2">' +
+              '<p class="mb-0 ac-footer-credit">&copy; All Copyright ' + year + ' by ' + escapeHtml(cfg.companyName) + '. Designed by <a href="https://faasadotdigital.com/" target="_blank" rel="noopener noreferrer">faasadotdigital.com</a></p>' +
               '<ul class="ac-footer-legal">' +
                 '<li><a href="' + escapeHtml(root + 'legal/privacy-policy/') + '">Privacy Policy</a></li>' +
                 '<li><a href="' + escapeHtml(root + 'legal/terms/') + '">Terms &amp; Conditions</a></li>' +

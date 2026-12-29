@@ -595,11 +595,17 @@ textarea:focus-visible,
   margin: 0;
 }
 
-.ac-footer-legal a {
+.ac-footer-legal a,
+.ac-footer-credit a {
   color: #cbd5e1;
 }
 
-.ac-footer-legal a:hover {
+.ac-footer-credit a {
+  font-weight: 600;
+}
+
+.ac-footer-legal a:hover,
+.ac-footer-credit a:hover {
   color: var(--ac-white);
   text-decoration: underline;
 }
