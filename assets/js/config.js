@@ -11,7 +11,7 @@
   var config = {
     companyName: 'AIRLINES CABS',
     tagline: 'Airport, Local & Outstation Cab Services',
-    siteUrl: 'https://www.airlinescabs.com',
+    siteUrl: 'https://airlinescabs.in',
 
     // Multi-page production mode
     homeOnlyDemo: false,
